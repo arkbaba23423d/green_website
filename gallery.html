@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Green Future Initiative</title>
+    <style>
+        :root{ --green:#2e8b57; --highlight:#ffb400 }
+        body{font-family: Arial, sans-serif;margin:0;background:linear-gradient(180deg,#eafaf0,#e8f4ff);color:#223}
+        header h1{margin:0;font-size:1.6rem}
+        /* make header text more readable over images */
+        header h1, header p {
+            color: #fff;
+            text-shadow: 0 6px 20px rgba(0,0,0,0.65);
+            background: rgba(0,0,0,0.28);
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        header p { margin-top: 10px; font-weight:600; color:#f4fff4; text-shadow: 0 4px 14px rgba(0,0,0,0.6); background: rgba(0,0,0,0.18); padding:6px 10px }
+        /* main header: reduced overlay for clearer image and high-res sizing */
+        header{color:#fff;padding:48px 20px;text-align:center; /* background image with subtle overlay for readability */
+            background: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.06)), url("https://images3.alphacoders.com/110/thumb-1920-1107655.jpg") center center / cover no-repeat; min-height:220px; display:flex; flex-direction:column; justify-content:center; background-size:cover; background-position:center center; background-repeat:no-repeat; }
+            /* make gallery nav match Green Entrepreneurship / Circular Economy spacing and alignment */
+            nav{ text-align:right; padding:12px 40px 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top:12px; background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%); }
+        /* ensure nav links are high-contrast on the gradient */
+        nav a { color: #fff; }
+    nav { background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%); text-align: right; padding: 10px 28px 10px 10px; box-shadow: 0 1px 6px rgba(34,139,34,0.03); position: relative; margin-top: 8px; border-radius: 8px; }
+    nav a { color: #fff; text-decoration: none; margin: 0 0 0 18px; font-weight: 600; font-size: 1em; letter-spacing: 0.3px; transition: color 0.15s; display: inline-block; padding: 6px 4px; }
+    nav a:first-child { margin-left: 0; }
+    nav a:hover { color: #ffcc00; text-shadow: 0 2px 8px rgba(34,139,34,0.18); }
+        main{max-width:960px;margin:22px auto;padding:0 18px}
+        footer{background:var(--green);color:#fff;text-align:center;padding:14px;margin-top:28px}
+
+        /* Gallery grid */
+        .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .gallery-grid figure{position:relative;overflow:hidden;border-radius:10px;margin:0;background:#fff;cursor:pointer}
+        .gallery-grid img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .32s ease}
+        .gallery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.55));color:#fff;font-weight:600;transform:translateY(100%);transition:transform .28s ease}
+        .gallery-grid figure:hover img,.gallery-grid figure:focus img{transform:scale(1.04)}
+        .gallery-grid figure:hover figcaption,.gallery-grid figure:focus figcaption{transform:translateY(0)}
+        .gallery-grid figure:focus{outline:3px solid rgba(255,180,0,0.28);outline-offset:3px}
+
+        @media (max-width:900px){ .gallery-grid{grid-template-columns:repeat(2,1fr)} }
+        @media (max-width:640px){ .gallery-grid{grid-template-columns:1fr} .gallery-grid img{height:180px} }
+    /* Infographics / posters */
+    .infographics-section{max-width:960px;margin:0 auto 40px;padding:18px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,0.04)}
+    .infographics-section h3{margin-top:0;color:var(--green)}
+    .infographic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .poster-card{background:linear-gradient(180deg,#fff,#f9fff9);padding:16px;border-radius:10px;border-left:6px solid var(--highlight);display:flex;flex-direction:column;gap:10px}
+    .poster-title{font-weight:800;margin:0;color:#12482c}
+    .poster-body{color:#2a2a2a}
+    .cycle-svg{width:100%;height:160px}
+    .waste-chart{display:flex;gap:8px;align-items:flex-end;height:110px}
+    .waste-bar{flex:1;border-radius:6px 6px 0 0}
+    .waste-label{font-size:0.85rem;color:#234b34;margin-top:8px}
+    @media (max-width:900px){ .infographic-grid{grid-template-columns:1fr} }
+    /* Message from the Future */
+    .message-future{max-width:920px;margin:28px auto 44px;padding:22px;text-align:center;background:linear-gradient(180deg,#f7fff7,#ffffff);border-radius:12px;border-left:6px solid var(--green);box-shadow:0 10px 30px rgba(46,139,87,0.05)}
+    .message-future blockquote{font-size:1.12rem;line-height:1.6;color:#12482c;margin:0}
+    .message-future .emoji{font-size:1.35rem;margin-left:8px}
+    /* Featured projects styles */
+    .projects-section{max-width:960px;margin:0 auto 32px;padding:18px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(34,139,34,0.04)}
+    .projects-section h3{margin-top:0;color:var(--green)}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .project-card{background:linear-gradient(180deg,#fff,#f7fff7);padding:14px;border-radius:10px;border-left:4px solid var(--green);box-shadow:0 6px 18px rgba(0,0,0,0.04);display:flex;flex-direction:column;gap:8px}
+    .project-icon{width:44px;height:44px;border-radius:8px;background:rgba(46,204,113,0.08);display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(--green)}
+    .project-title{font-weight:700;margin:0}
+    .project-desc{margin:0;color:#2a2a2a}
+    .project-impact{margin-top:auto;font-weight:600;color:var(--green)}
+    @media (max-width:640px){ .projects-section{padding:12px} }
+    /* page navigation */
+    .page-nav{max-width:960px;margin:20px auto;display:flex;justify-content:space-between;gap:12px}
+    .page-nav a{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,#2ecc71,#27b85b);color:#fff;text-decoration:none;font-weight:700;text-align:center;width:48%}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gallery &amp; Green Projects: Visualizing a Sustainable Future</h1>
+        <p>A picture can tell a story that words cannot. This gallery highlights how people, startups, and organizations are turning green ideas into real-world actions.</p>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+        <a href="Circular Economy.html">Circular Economy</a>
+        <a href="Innovations and Idea.html">Innovations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <section style="max-width:960px;margin:0 auto 18px;padding:6px 18px;text-align:left;">
+            <h2 style="margin-top:4px">Gallery overview</h2>
+            <p style="color:#276b46;font-weight:600">This gallery highlights how people, startups, and organizations are turning green ideas into real-world actions. From recycling plants to green buildings, every image here represents a step toward a cleaner planet.</p>
+        </section>
+        
+        <!-- Infographics & Posters -->
+        <section class="infographics-section" aria-labelledby="infographics-heading">
+            <h3 id="infographics-heading">Infographics &amp; Posters</h3>
+            <p style="color:#276b46;margin-top:6px;">Visual learning is powerful — these infographics explain how small changes in design, production, and lifestyle can create big environmental impacts.</p>
+
+            <div class="infographic-grid" style="margin-top:12px;">
+                <div class="poster-card" role="img" aria-label="Circular economy cycle: Design, Use, Reuse, Recycle, Redesign">
+                    <h4 class="poster-title">Circular Economy Cycle</h4>
+                    <svg class="cycle-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2ecc71"/><stop offset="1" stop-color="#27b85b"/></linearGradient></defs>
+                        <g font-family="Arial" font-size="14" fill="#0b3b26">
+                            <circle cx="100" cy="100" r="48" stroke="url(#g1)" stroke-width="8" fill="#f6fff6"/>
+                            <text x="100" y="106" text-anchor="middle">Design</text>
+                            <circle cx="260" cy="60" r="48" stroke="url(#g1)" stroke-width="8" fill="#f6fff6"/>
+                            <text x="260" y="66" text-anchor="middle">Use</text>
+                            <circle cx="420" cy="100" r="48" stroke="url(#g1)" stroke-width="8" fill="#f6fff6"/>
+                            <text x="420" y="106" text-anchor="middle">Reuse</text>
+                            <circle cx="260" cy="140" r="48" stroke="url(#g1)" stroke-width="8" fill="#f6fff6"/>
+                            <text x="260" y="146" text-anchor="middle">Recycle</text>
+                            <line x1="148" y1="100" x2="212" y2="64" stroke="#27b85b" stroke-width="6" marker-end="url(#arrow)" />
+                            <line x1="308" y1="64" x2="372" y2="100" stroke="#27b85b" stroke-width="6" marker-end="url(#arrow)" />
+                            <line x1="372" y1="100" x2="308" y2="140" stroke="#27b85b" stroke-width="6" marker-end="url(#arrow)" />
+                            <line x1="212" y1="140" x2="148" y2="100" stroke="#27b85b" stroke-width="6" marker-end="url(#arrow)" />
+                            <defs>
+                                <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+                                    <path d="M0,0 L8,4 L0,8 z" fill="#27b85b"/>
+                                </marker>
+                            </defs>
+                        </g>
+                    </svg>
+                    <p class="poster-body">Design → Use → Reuse → Recycle → Redesign. Prioritize products that can be repaired, reused and returned to the material stream.</p>
+                </div>
+
+                <div class="poster-card" role="article" aria-labelledby="greenbiz-title">
+                    <h4 id="greenbiz-title" class="poster-title">Green Business Model</h4>
+                    <p class="poster-body">Key elements: sustainable sourcing, product-as-a-service, takeback programs, remanufacturing, and transparent impact reporting.</p>
+                    <ul class="poster-body" style="margin:6px 0 0 18px;padding:0;">
+                        <li>Revenue from services (repair, leasing)</li>
+                        <li>Closed-loop supply chains</li>
+                        <li>Shared platforms and local repair hubs</li>
+                    </ul>
+                </div>
+
+                <div class="poster-card" role="article" aria-labelledby="tenways-title">
+                    <h4 id="tenways-title" class="poster-title">10 Ways to Live Sustainably</h4>
+                    <ol class="poster-body" style="margin:6px 0 0 18px;padding:0 0 0 18px;">
+                        <li>Choose reusable products</li>
+                        <li>Reduce meat consumption</li>
+                        <li>Buy local and seasonal</li>
+                        <li>Repair instead of discard</li>
+                        <li>Use public or electric transport</li>
+                        <li>Compost organic waste</li>
+                        <li>Save energy at home</li>
+                        <li>Support circular brands</li>
+                        <li>Share and borrow tools</li>
+                        <li>Educate and volunteer</li>
+                    </ol>
+                </div>
+
+                <div class="poster-card" role="article" aria-labelledby="waste-title">
+                    <h4 id="waste-title" class="poster-title">Waste Segregation Chart</h4>
+                    <div class="waste-chart" aria-hidden="true">
+                        <div class="waste-bar" style="height:80%;background:#27b85b" title="Organic"></div>
+                        <div class="waste-bar" style="height:60%;background:#ffb400" title="Recyclables"></div>
+                        <div class="waste-bar" style="height:40%;background:#ff6b6b" title="Hazardous"></div>
+                        <div class="waste-bar" style="height:30%;background:#9e9e9e" title="Landfill"></div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                        <div style="font-size:0.9rem;color:#234b34">Organic</div>
+                        <div style="font-size:0.9rem;color:#b86b00">Recyclables</div>
+                        <div style="font-size:0.9rem;color:#8b1c1c">Hazardous</div>
+                        <div style="font-size:0.9rem;color:#555">Landfill</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image gallery -->
+        <section aria-labelledby="gallery-heading" style="max-width:960px;margin:0 auto 28px;padding:0 18px;">
+            <h3 id="gallery-heading" style="margin-bottom:12px">Image Gallery</h3>
+            <div class="gallery-grid">
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/plastic-recycling-bottles-factory-4096999/" target="_blank" rel="noopener">
+                        <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs43621-021-00040-z/MediaObjects/43621_2021_40_Figa_HTML.png?as=webp" alt="Recycling plant - plastic bottles being processed" onerror="this.src='https://source.unsplash.com/featured/?recycling%20plant,plastic'" />
+                    </a>
+                    <figcaption>🏭 Recycling plant — "Plastic bottles being converted into useful products."</figcaption>
+                </figure>
+
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/solar-panels-solar-energy-solar-1933935/" target="_blank" rel="noopener">
+                        <img src="https://senzagro.com/images/Blogs/solar-power-irrigation/01.webp" alt="Organic farm with solar irrigation" onerror="this.src='https://source.unsplash.com/featured/?organic%20farm,solar%20irrigation'" />
+                    </a>
+                    <figcaption>🌾 Organic farm — "Farmers using compost and solar irrigation."</figcaption>
+                </figure>
+
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/solar-energy-solar-panels-roof-274899/" target="_blank" rel="noopener">
+                        <img src="https://images.squarespace-cdn.com/content/v1/61f3e4fe46e4ed1160bd6275/997ed936-fc98-4206-b00b-e3c3e21b5818/4.jpg" alt="Solar panels on a rural school" onerror="this.src='https://source.unsplash.com/featured/?solar%20panels,school,rural'" />
+                    </a>
+                    <figcaption>⚡ Solar panels — "Solar-powered school in rural India."</figcaption>
+                </figure>
+
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/bamboo-toothbrush-eco-friendly-4497703/" target="_blank" rel="noopener">
+                        <img src="https://thumbs.dreamstime.com/b/minimalist-display-eco-friendly-products-including-bamboo-toothbrush-glass-bottles-reusable-wraps-surrounded-greenery-351694759.jpg" alt="Reusable bottles and bamboo toothbrushes" onerror="this.src='https://source.unsplash.com/featured/?eco%20products,bamboo%20toothbrush,reusable%20bottle'" />
+                    </a>
+                    <figcaption>🌿 Eco products — "Reusable bottles and bamboo toothbrushes."</figcaption>
+                </figure>
+
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/electric-scooter-transport-vehicle-6595071/" target="_blank" rel="noopener">
+                        <img src="https://images.hindustantimes.com/auto/img/2023/06/05/1600x900/ather2_1673353310193_1685954883543.jpeg" alt="Electric scooters promoting green mobility" onerror="this.src='https://source.unsplash.com/featured/?electric%20scooter,ev,mobility'" />
+                    </a>
+                    <figcaption>🚗 Electric vehicles — "Electric scooters promoting green mobility."</figcaption>
+                </figure>
+
+                <figure tabindex="0">
+                    <a href="https://pixabay.com/photos/green-building-sustainability-ecology-4399969/" target="_blank" rel="noopener">
+                        <img src="https://hypko.in/wp-content/uploads/2023/03/green-building-materials-768x398.jpg" alt="Green building with natural materials" onerror="this.src='https://source.unsplash.com/featured/?green%20building,eco%20architecture,natural%20materials'" />
+                    </a>
+                    <figcaption>🏠 Green building — "Energy-efficient architecture using natural materials."</figcaption>
+                </figure>
+            </div>
+            <p style="margin-top:12px;color:#555;font-size:0.95rem">Tip: Hover or focus any image to reveal its caption.</p>
+        </section>
+        
+        <!-- Featured Green Projects -->
+        <section class="projects-section" aria-labelledby="projects-heading">
+            <h3 id="projects-heading">Featured Green Projects</h3>
+            <p style="color:#276b46;margin-top:6px;">Highlighting inspiring examples of circular economy and green entrepreneurship in action.</p>
+            <div class="projects-grid">
+                <div class="project-card" role="article" aria-labelledby="proj1-title">
+                    <div class="project-icon">♻</div>
+                    <h4 id="proj1-title" class="project-title">Phool Project (India)</h4>
+                    <p class="project-desc">Turns flower waste from temples into incense sticks and organic leather alternatives.</p>
+                    <div class="project-impact">Impact: Reduces river pollution and supports local women workers.</div>
+                </div>
+
+                <div class="project-card" role="article" aria-labelledby="proj2-title">
+                    <div class="project-icon">🌾</div>
+                    <h4 id="proj2-title" class="project-title">Solar Village Initiative</h4>
+                    <p class="project-desc">A group of villages powered completely by solar panels, reducing dependency on coal electricity.</p>
+                    <div class="project-impact">Impact: Saves energy and empowers rural communities.</div>
+                </div>
+
+                <div class="project-card" role="article" aria-labelledby="proj3-title">
+                    <div class="project-icon">🌊</div>
+                    <h4 id="proj3-title" class="project-title">Ocean Cleanup Drive</h4>
+                    <p class="project-desc">Global projects like The Ocean Cleanup use floating devices to collect plastic from the sea.</p>
+                    <div class="project-impact">Impact: Restores marine life and reduces plastic pollution.</div>
+                </div>
+
+                <div class="project-card" role="article" aria-labelledby="proj4-title">
+                    <div class="project-icon">🏫</div>
+                    <h4 id="proj4-title" class="project-title">School Recycling Program</h4>
+                    <p class="project-desc">Students collect plastic waste and use it to create eco-bricks for building benches.</p>
+                    <div class="project-impact">Impact: Raises awareness and builds eco-friendly infrastructure.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+        <!-- Message from the Future -->
+        <section class="message-future" aria-labelledby="future-message">
+            <h3 id="future-message" style="margin-top:0;color:var(--green);">Message from the Future</h3>
+            <blockquote>“Every project, no matter how small, brings us closer to a sustainable future.
+Let’s build a world where innovation, nature, and humanity grow together.” <span class="emoji">🌍💚</span></blockquote>
+        </section>
+
+    <!-- page navigation -->
+    <div class="page-nav">
+        <a href="Innovations and Idea.html">← Previous: Innovations</a>
+        <a href="contact.html">Next: Contact →</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Green Future Initiative</p>
+    </footer>
+</body>
+</html>

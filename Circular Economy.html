@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy & Green Entrepreneurship</title>
+    <style>
+        /* Fonts: headings use Poppins, body uses Open Sans */
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Poppins:wght@600;700&display=swap');
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f6fff6 100%);
+            color: #223322;
+            line-height: 1.7;
+        }
+            header {
+                position: relative;
+                color: #ffffff;
+                padding: 48px 16px 40px 16px;
+                text-align: center;
+                /* use the user-provided WallpaperCave image so the header is sharp */
+                background: linear-gradient(rgba(0,0,0,0.04), rgba(0,0,0,0.02)),
+                            url("https://wallpapercave.com/wp/wp2777208.jpg") center/cover no-repeat;
+                background-size: cover;
+                border-bottom-left-radius: 12px;
+                border-bottom-right-radius: 12px;
+            }
+        nav {
+            background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%);
+            text-align: right;
+            padding: 10px 28px 10px 10px;
+            box-shadow: 0 1px 6px rgba(34,139,34,0.03);
+            position: relative;
+            margin-top: 8px;
+            border-radius: 8px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 0 0 18px;
+            font-weight: 600;
+            font-size: 1em;
+            letter-spacing: 0.3px;
+            transition: color 0.15s;
+            display: inline-block;
+            padding: 6px 4px;
+        }
+        nav a:first-child { margin-left: 0; }
+        nav a:hover { color: #ffcc00; }
+        main { padding: 20px; text-align: center; }
+
+        /* Card-like sections */
+        .section-card,
+        .examples,
+        .facts,
+        .case-study,
+        .circular-flow,
+        .conclusion {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 18px auto;
+            max-width: 960px;
+            box-shadow: 0 4px 18px rgba(34,139,34,0.04);
+            text-align: left;
+        }
+        h1,h2,h3,h4 { font-family: 'Poppins', Arial, sans-serif; color: #12482c; }
+        h3 { margin-top: 0; }
+        /* Attractive title styles */
+            h1 {
+                font-size: 2.4rem;
+                line-height: 1.05;
+                color: #f6fff6;
+                text-shadow: 0 4px 12px rgba(0,0,0,0.45);
+                letter-spacing: 0.8px;
+                margin-bottom: 6px;
+            }
+        h2 {
+            font-size:1.6rem;
+            display:inline-block;
+            position:relative;
+            padding-bottom:6px;
+            color:#12482c;
+            background: rgba(255,255,255,0.95);
+            padding: 6px 12px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(34,139,34,0.06);
+        }
+        /* small decorative leaf before h2 */
+        h2::before{
+            content: '🌿';
+            margin-right:8px;
+            display:inline-block;
+            transform:translateY(-1px);
+        }
+        h2::after{
+            content: '';
+            position:absolute;
+            left:0;
+            right:0;
+            bottom:0;
+            height:6px;
+            background: linear-gradient(90deg, rgba(46,139,87,0.12), rgba(46,139,87,0.04));
+            border-radius:6px;
+            z-index:-1;
+        }
+        h3 { font-size:1.05rem; color:#175436; margin-top:0.2rem }
+        .example { margin-bottom: 14px; }
+        .example .icon { font-size: 1.2em; margin-right:8px; }
+        .example figure { float: right; margin: 0 0 8px 12px; max-width: 200px; }
+        .example img { width: 200px; height: auto; border-radius: 6px; display:block; }
+        .clear { clear: both; }
+
+        /* Existing specialized styles (kept) */
+        .case-study { border-left: 6px solid #2ecc71; }
+        .case-study p.lead { margin-top: 6px; }
+        .case-study p.quote { margin-top: 12px; font-style: italic; background: linear-gradient(90deg, rgba(46,139,87,0.06), rgba(46,139,87,0.02)); padding: 12px; border-radius: 6px; border-left: 4px solid #2ecc71; }
+        .circular-flow { background: #fffaf0; }
+        .flow-steps { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:12px }
+        .flow-step { flex:1 1 140px; background:#ffffff; padding:12px; border-radius:6px; text-align:center; box-shadow:0 1px 6px rgba(0,0,0,0.04); font-weight:600 }
+        .flow-arrow { display:inline-block; margin:0 8px; font-weight:700; color:#2e8b57 }
+
+        .conclusion { border-left: 6px solid #2ecc71; }
+        .conclusion p.lead { line-height:1.7; margin:0 0 10px 0 }
+        .conclusion p.final-quote { margin-top:10px; font-weight:600; color:#2e8b57; font-style:italic }
+
+        footer { background-color: transparent; color:#214f33; text-align:center; padding:10px; margin-top:20px }
+
+        /* Responsive tweaks */
+        @media (max-width:800px){ .example figure{ float:none; max-width:100%; margin:12px 0 6px 0 } .flow-steps{ gap:8px } }
+
+        /* Pager (previous / next) */
+        header {
+            position: relative;
+            color: #ffffff;
+            padding: 48px 20px;
+            text-align: center;
+            /* use the user-provided WallpaperCave image so the header is sharp */
+            background: linear-gradient(rgba(0,0,0,0.04), rgba(0,0,0,0.02)),
+                        url("https://wallpapercave.com/wp/wp2777208.jpg") center/cover no-repeat;
+            background-size: cover;
+            min-height: 220px;
+            border-bottom: 5px solid #2e8b57;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        .pager a {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .pager a.prev {
+            background: #eef9f0;
+            color: #0e3524;
+            border: 1px solid #dff3e4;
+        }
+        .pager a.next {
+            background: linear-gradient(90deg,#2ecc71,#27b85b);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(39,184,91,0.14);
+        }
+        .pager a:hover { transform: translateY(-2px); }
+        @media (max-width:480px){ .pager{flex-direction:column; align-items:stretch} .pager a{width:100%; text-align:center} }
+
+        /* Circular economy artwork styling */
+        .circular-artwork img{
+            width: 100%;
+            max-width: 920px;
+            height: auto;
+            display: block;
+            margin: 18px auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 28px rgba(34,139,34,0.08);
+        }
+        /* Design tip callout styles */
+        .design-tip{
+            background: linear-gradient(180deg,#f7fff7,#ffffff);
+            border-left: 6px solid #2ecc71;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+            box-shadow: 0 6px 18px rgba(34,139,34,0.04);
+        }
+        .design-tip .tip-header{
+            font-family: 'Poppins', Arial, sans-serif;
+            font-weight:700;
+            color:#1b5f37;
+            margin-bottom:6px;
+            font-size:1.05rem;
+        }
+        .design-tip .tip-body{margin:6px 0 8px 0; color:#234b34}
+        .design-tip .tip-examples{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0}
+        .design-tip .chip{background:#eefbf0; color:#0e3524; padding:6px 10px; border-radius:999px; font-weight:600; box-shadow:0 2px 6px rgba(34,139,34,0.04)}
+        .design-tip .tip-note{margin-top:8px; color:#345c45; font-size:0.95rem}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Circular Economy & Green Entrepreneurship</h1>
+        <p>Towards a sustainable future</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+        <a href="Circular Economy.html">Circular Economy</a>
+        <a href="Innovations and Idea.html">Innovations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <h2>Circular Economy in Action: Turning Waste into Opportunity</h2>
+        <section class="intro" aria-labelledby="intro-title">
+            <h3 id="intro-title">🧭 Introduction</h3>
+            <p>The circular economy is not just an idea — it’s already changing the world. Across the globe, companies, farmers, and innovators are finding creative ways to reuse materials, recycle waste, and design eco-friendly products. This page shows how the principles of reduce, reuse, and recycle are helping build a sustainable future.</p>
+        </section>
+
+        <!-- Section 1: Real-Life Examples -->
+        <section class="examples" aria-labelledby="examples-title">
+            <h3 id="examples-title">🔁 Real-Life Examples of the Circular Economy</h3>
+
+            <article class="example">
+                <figure>
+                        <img src="https://th.bing.com/th/id/OIP.4mexWGHFB1jVQNBbJdeaIAHaE3?w=265&h=180&c=7&r=0&o=7&cb=ucfimgc2&dpr=1.3&pid=1.7&rm=3" alt="Waste being processed for recycling and reuse">
+                    </figure>
+                <h4><span class="icon">♻</span> Waste to Resource</h4>
+                <p>In many industries, waste is no longer thrown away — it’s treated as a resource. For example, e-waste (like old computers or phones) contains valuable metals such as gold, copper, and silver. Recycling companies extract these metals and use them to build new electronics.</p>
+                <p><strong>💡 Impact:</strong> Reduces mining and saves energy.</p>
+                <div class="clear"></div>
+            </article>
+
+            <article class="example">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60" alt="Green farming with crops">
+                </figure>
+                <h4><span class="icon">🌿</span> Sustainable Fashion & Materials</h4>
+                <p>Brands and innovators are turning waste plastics and organic byproducts into new materials for clothing and packaging. This reduces landfill waste and lowers the environmental cost of producing new fabrics.</p>
+                <p><strong>💡 Impact:</strong> Helps clean the environment and promotes circular innovation in materials.</p>
+                <div class="clear"></div>
+            </article>
+
+            <article class="example">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=60" alt="Eco-friendly factory with green landscaping">
+                </figure>
+                <h4><span class="icon">🏭</span> Industrial Symbiosis & Green Factories</h4>
+                <p>Some industries work together so the waste from one becomes the input for another. For example, waste heat from a plant can be reused, and by-product streams can be transformed into new products.</p>
+                <p><strong>💡 Impact:</strong> Saves energy and promotes cooperation between businesses.</p>
+                <div class="clear"></div>
+            </article>
+
+        </section>
+
+        <!-- Section 2: Interesting Facts & Data -->
+        <section class="facts" aria-labelledby="facts-title">
+            <h3 id="facts-title">📊 Interesting Facts & Data</h3>
+            <ul class="facts-list">
+                <li>♻ Recycling one ton of paper saves 17 trees and 7,000 gallons of water.</li>
+                <li>🌍 The circular economy could create millions of new jobs by 2030.</li>
+                <li>🔋 Using recycled aluminum saves 95% of the energy needed to make it from raw materials.</li>
+                <li>🌱 India’s recycling market is expected to grow rapidly in the coming years, especially in e-waste and plastic reuse.</li>
+            </ul>
+            <!-- design-tip removed per user request -->
+        </section>
+
+        <!-- Section 3: Case Study (India) -->
+        <section class="case-study" aria-labelledby="case-title">
+            <h3 id="case-title">📚 Case Study — Phool.co (India)</h3>
+            <p class="lead">In India, startups like <strong>Phool.co</strong> are turning temple flower waste into useful products. Flowers used in religious ceremonies are often discarded, but Phool collects this stream of organic material and converts it into incense sticks, natural dyes, and biodegradable packaging. This approach creates value from what would otherwise be waste, supports local livelihoods, and reduces environmental pollution.</p>
+            <p><strong>How it works:</strong> Phool collects post-worship flower waste from temples and communities, sanitizes and processes the biomass, and uses it as a raw material for new products — a practical example of circular economy principles at work.</p>
+            <p class="quote">“Waste is not an end — it’s a new beginning.”</p>
+        </section>
+
+        <!-- Section 4: The Circular Flow -->
+        <section class="circular-flow" aria-labelledby="flow-title">
+            <h3 id="flow-title">🔄 The Circular Flow</h3>
+            <p>The circular flow is a simple but powerful cycle that guides product lifecycles toward sustainability. The stages below show how materials can be kept in use for as long as possible, reducing pollution and protecting natural resources.</p>
+
+            <div class="flow-steps" aria-hidden="false">
+                <div class="flow-step">Design</div>
+                <div class="flow-step"><span class="flow-arrow">→</span>Produce</div>
+                <div class="flow-step"><span class="flow-arrow">→</span>Use</div>
+                <div class="flow-step"><span class="flow-arrow">→</span>Reuse</div>
+                <div class="flow-step"><span class="flow-arrow">→</span>Recycle</div>
+                <div class="flow-step"><span class="flow-arrow">→</span>Redesign</div>
+            </div>
+
+            <p style="margin-top:12px;">Each stage encourages choices that extend product life: design for repair and disassembly; produce using fewer virgin materials; use with care and maintenance; reuse or redistribute; recycle recovered materials; and redesign based on what was learned. Repeating this loop keeps materials circulating and reduces pressure on ecosystems.</p>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="conclusion" aria-labelledby="conclusion-title">
+            <h3 id="conclusion-title">Conclusion</h3>
+            <p class="lead">The circular economy is proof that we can grow our economies without harming nature. By rethinking how we produce and use things, we can protect our planet and create a better future for everyone.</p>
+            <p class="final-quote">✨ "The goal is not just zero waste — it's infinite possibilities."</p>
+        </section>
+
+        <div class="pager" aria-label="Page navigation">
+            <a class="prev" href="Green Entrepreneurship.html">← Previous: Green Entrepreneurship</a>
+            <a class="next" href="Innovations and Idea.html">Next: Innovations →</a>
+        </div>
+
+        <div class="circular-artwork">
+            <img src="https://thumbs.dreamstime.com/z/circular-economy-illustration-vector-showing-product-material-flow-white-background-arrows-product-life-cycle-67903356.jpg" alt="Circular economy illustration - product material flow">
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Green Future Initiative</p>
+    </footer>
+</body>
+</html>

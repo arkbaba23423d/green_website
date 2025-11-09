@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Green Future Initiative</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#f4f9f4;--surface:#ffffff;--muted:#264f39;--green:#28a745;--green-600:#1b5e3a;--card:#fbfff9}
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{font-family:'Poppins',Arial,system-ui,sans-serif;margin:0;background:var(--bg);color:#0f2b1e;line-height:1.45;-webkit-font-smoothing:antialiased}
+        header{background: linear-gradient(rgba(4,18,12,0.25), rgba(4,18,12,0.12)), url("https://www.itl.cat/pngfile/big/186-1863896_landscape-summer-sunrise-beautiful-view-summer-sunrise-wallpaper.jpg") center/cover no-repeat; color:#fff; padding:64px 20px; text-align:center; min-height:240px; display:flex;align-items:center;justify-content:center;flex-direction:column}
+        header h1{font-size:2rem;margin:0 0 6px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,0.25)}
+        header p{margin:0;color:rgba(255,255,255,0.92)}
+        nav{position:absolute;right:18px;top:18px;display:flex;gap:8px}
+        nav a{color:#fff;margin:0;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,0.18);text-decoration:none;font-weight:600;transition:transform .18s ease,background .18s}
+        nav a:hover{transform:translateY(-2px);background:rgba(0,0,0,0.28)}
+    /* keep main below the header to avoid overlap */
+    main{max-width:880px;margin:28px auto;padding:22px;background:var(--surface);border-radius:14px;box-shadow:0 18px 48px rgba(8,34,18,0.06);overflow:visible}
+        /* form */
+        form{display:flex;flex-direction:column;gap:12px}
+        label{font-size:0.92rem;font-weight:600;color:var(--muted)}
+        input,textarea{padding:12px;border:1px solid rgba(34,50,34,0.09);border-radius:10px;background:linear-gradient(180deg,#fff,#fbfff9);font-family:inherit}
+        input:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 6px 18px rgba(40,167,69,0.08)}
+        button[type="submit"]{align-self:flex-start;padding:10px 18px;border-radius:10px;border:none;color:#fff;background:linear-gradient(90deg,var(--green),#2fb859);font-weight:700;cursor:pointer;transition:transform .14s ease,box-shadow .14s}
+        button[type="submit"]:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(40,167,69,0.12)}
+        /* contact cards */
+        .contact-details{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+        .contact-card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(27,94,58,0.05);box-shadow:0 10px 30px rgba(11,43,24,0.03);min-height:78px;display:flex;flex-direction:column;justify-content:center}
+        .contact-card h3{margin:0 0 6px 0;font-size:0.95rem;color:var(--green-600)}
+        .contact-card a{color:var(--green-600);font-weight:700;text-decoration:none}
+        .contact-card p{margin:0;color:var(--muted);font-size:0.96rem}
+        /* team */
+        .team-section{margin-top:18px;background:linear-gradient(180deg,var(--surface),#fbfff9);padding:18px;border-radius:12px;border:1px solid rgba(34,50,34,0.04);box-shadow:0 10px 30px rgba(8,34,18,0.02)}
+        .team-section h2{margin:0 0 8px;color:var(--green-600);font-size:1.1rem}
+        .team-section p{margin:0;color:var(--muted);line-height:1.6}
+        .team-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+        .team-list li{background:transparent;padding:6px;border-radius:8px;color:var(--green-600);font-weight:700}
+        .team-list li span{font-weight:800;color:#0f2b1e}
+        /* page navigation */
+        .page-nav{max-width:760px;margin:18px auto;display:flex;justify-content:space-between;gap:12px}
+        .page-nav a{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,#2ecc71,#27b85b);color:#fff;text-decoration:none;font-weight:700;text-align:center;width:48%}
+        /* closing message */
+        .closing-message{max-width:840px;margin:22px auto;padding:18px 20px;border-radius:12px;background:linear-gradient(180deg,#f0fff4,#ffffff);text-align:center;border-left:4px solid var(--green);color:var(--muted);font-style:italic;animation:fadeUp .6s ease both}
+        .closing-message p{margin:6px 0 0;font-size:1rem}
+        @keyframes fadeUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+        /* footer kept visible */
+        footer{ text-align:center; color:#fff; margin:0; padding:18px 12px; background: linear-gradient(180deg,#1b5e3a,#14512f); box-shadow: 0 -2px 8px rgba(0,0,0,0.06); font-size:0.95rem}
+        /* small screens */
+        @media (max-width:640px){header{padding:46px 12px}main{margin: -30px 12px 22px;padding:18px}nav{right:12px;top:12px} .page-nav a{width:48%}}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Contact Us</h1>
+        <p>Get in touch with the Green Future Initiative</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+            <a href="Circular Economy.html">Circular Economy</a>
+            <a href="Innovations and Idea.html">Innovations</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <section class="contact-intro" style="max-width:700px;margin:0 auto 18px;padding:12px 14px;border-radius:8px;background:linear-gradient(180deg,#f7fff7,#ffffff);box-shadow:0 6px 18px rgba(34,50,34,0.04);color:#184225;text-align:left">
+            <h2 style="margin-top:0;">🧭 Every sustainable idea begins with a conversation</h2>
+            <p>We believe that change happens when people come together — to share, learn, and innovate. If you’re passionate about the environment, entrepreneurship, or sustainability, we’d love to connect with you. 🌱</p>
+        </section>
+        <form>
+            <label>Name</label>
+            <input type="text" placeholder="Your name">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com">
+            <label>Message</label>
+            <textarea rows="6" placeholder="Your message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+
+        <section class="contact-details" aria-labelledby="contact-info-heading">
+            <h2 id="contact-info-heading" style="grid-column:1/-1;margin:0 0 8px;color:#184225;font-size:1.05rem">📞 Contact information</h2>
+            <div class="contact-card" role="region" aria-label="Email">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:greenfutureteam@gmail.com">greenfutureteam@gmail.com</a></p>
+            </div>
+            <div class="contact-card" role="region" aria-label="Phone">
+                <h3>📱 Phone</h3>
+                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+            </div>
+            <div class="contact-card" role="region" aria-label="Address">
+                <h3>📍 Address</h3>
+                <p>Department of Commerce, SMT CHANDRABHAGA TUKOBA NAIK HIGHER SECONDARY SCHOOL, Curchorem, Goa</p>
+            </div>
+            <div class="contact-card" role="region" aria-label="WhatsApp">
+                <h3>💬 WhatsApp</h3>
+                <p><a href="https://wa.me/918976543210" target="_blank" rel="noopener noreferrer">Click to Chat</a></p>
+            </div>
+        </section>
+        
+        <section class="team-section" aria-labelledby="team-heading">
+            <h2 id="team-heading">👨🏻‍💻 Our Team</h2>
+            <p>We are students from SMT CHANDRABHAGA TUKOBA NAIK HIGHER SECONDARY SCHOOL, CURCHOREM – GOA, proudly representing our institution in the Website Design Competition 2025. Our mission is to promote sustainability, circular economy, and green entrepreneurship through creativity, teamwork, and innovation.</p>
+            <h3 style="margin-top:12px;color:#156936;font-size:1rem">Team Members</h3>
+            <ul class="team-list" aria-label="Team members">
+                <li><span>Nishad Sawant Dessai</span> — Web Designer &amp; Content Developer</li>
+                <li><span>Vaishnav Naik</span> — Research &amp; Technical Support</li>
+            </ul>
+        </section>
+    </main>
+    <!-- page navigation -->
+    <div class="page-nav">
+        <a href="gallery.html">← Previous: Gallery</a>
+        <div></div>
+    </div>
+
+    <section class="closing-message" aria-label="Closing message">
+        <strong>“Sustainability is not about doing less harm — it’s about doing more good.”</strong>
+        <p>Together, we can create a world that thrives in balance with nature. 💚</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Green Future Project | Designed by Nishad Sawant Dessai &amp; Vaishnav Naik | Representing SMT CHANDRABHAGA TUKOBA NAIK HIGHER SECONDARY SCHOOL, Curchorem – Goa</p>
+    </footer>
+</body>
+</html>

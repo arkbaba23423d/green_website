@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy & Green Entrepreneurship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --green: #2ecc71;
+            --gold: #ffcc00;
+            --light-section: #f7fff7; /* very light green */
+            --dark-section: #e6f9ec; /* slightly darker */
+            --text-dark: #184225;
+        }
+        body {
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            background-color: #f4f9f4;
+            color: #333;
+            line-height: 1.7;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+        header {
+            color: white;
+            padding: 48px 20px;
+            text-align: center;
+            /* user-requested wallpaper as hero background; subtle overlay for contrast */
+            background: linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.02)), url("https://wallpaperaccess.com/full/1728937.jpg") center/cover no-repeat;
+            background-size: cover;
+            min-height: 220px;
+            border-bottom: 5px solid #2e8b57;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        nav {
+            background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%);
+            text-align: right;
+            padding: 12px 40px 12px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative; /* place nav in normal flow below header */
+            margin-top: 12px;
+        }
+    /* Title section (page-specific hero under nav) */
+        .title-section {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 22px 18px;
+            background: linear-gradient(180deg,#f7fff7,#ffffff);
+            border-left: 6px solid var(--green);
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(34,50,34,0.06);
+            text-align: center;
+        }
+        .title-section h2 {
+            margin: 0 0 8px 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--green);
+            font-size: 1.6rem;
+            letter-spacing: 0.4px;
+        }
+        .title-section p.subtext {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-family: 'Lora', serif;
+        }
+        /* Main content blocks */
+        .content-section {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 18px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(34,50,34,0.04);
+            color: #214d2e;
+            text-align: left;
+        }
+        .content-section h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #2e8b57;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 1.35rem;
+        }
+        .content-section p { margin: 0 0 12px 0; line-height: 1.7; }
+        .example-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: linear-gradient(180deg, #f7fff7, #ffffff);
+            border-left: 6px solid #98fb98;
+            border-radius: 8px;
+            color: #244d28;
+            font-style: normal;
+        }
+        /* Goals grid */
+        .goals-grid {
+            max-width: 900px;
+            margin: 18px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .goal-card {
+            background: linear-gradient(180deg, #ffffff, var(--light-section));
+            border-radius: 10px;
+            padding: 18px 14px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(34,50,34,0.04);
+            border: 1px solid rgba(46,139,87,0.06);
+        }
+        .goal-card .icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: #fff;
+            background: linear-gradient(180deg,var(--green),#3aa66a);
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(46,139,87,0.12);
+        }
+        .goal-card h4 {font-family:'Poppins',sans-serif;color:var(--green);margin:10px 0 6px;font-size:1.05rem}
+        .goal-card p {color:var(--text-dark);margin:0;line-height:1.6}
+        @media (max-width: 880px) {
+            .goals-grid {grid-template-columns: repeat(2, 1fr);} 
+        }
+        @media (max-width: 520px) {
+            .goals-grid {grid-template-columns: 1fr;} 
+            .goal-card .icon {width:48px;height:48px;font-size:1.05rem}
+        }
+        /* Steps: How to Become a Green Entrepreneur */
+        .steps-section {
+            max-width: 980px;
+            margin: 20px auto;
+            padding: 18px;
+            background: linear-gradient(180deg,#ffffff,#f7fff7);
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(34,50,34,0.04);
+            color: #184225;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .step-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(34,50,34,0.04);
+            border-left: 6px solid rgba(46,139,87,0.06);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(34,50,34,0.08); }
+        .step-icon {
+            width:64px;height:64px;border-radius:50%;
+            display:inline-flex;align-items:center;justify-content:center;
+            font-size:1.6rem;color:#fff;background:linear-gradient(180deg,#2e8b57,#3aa66a);
+            margin:0 auto 12px;box-shadow:0 8px 20px rgba(46,139,87,0.12);
+        }
+        .step-card h4{font-family:'Poppins',sans-serif;color:#2e8b57;margin:8px 0 8px;font-size:1.02rem}
+        .step-card p{margin:0;color:#234d2e;line-height:1.6}
+        @media (max-width: 980px) { .steps-grid {grid-template-columns: repeat(2,1fr);} }
+        @media (max-width: 560px) { .steps-grid {grid-template-columns: 1fr;} .step-icon{width:56px;height:56px} }
+        /* Examples / startups */
+        .examples-section {
+            max-width: 980px;
+            margin: 20px auto 28px;
+            padding: 18px;
+            background: linear-gradient(180deg,#ffffff,var(--light-section));
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(34,50,34,0.04);
+            color: #1f4d2f;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .example-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            box-shadow: 0 8px 22px rgba(34,50,34,0.04);
+            border-left: 6px solid rgba(46,139,87,0.08);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .example-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(34,50,34,0.08); }
+        .example-icon {
+            width:56px;height:56px;border-radius:10px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.4rem;color:#fff;background:linear-gradient(180deg,#2e8b57,#3aa66a);
+            flex-shrink:0;
+        }
+        .example-logo {
+            width:56px;
+            height:56px;
+            border-radius:8px;
+            object-fit:cover;
+            display:block;
+            flex-shrink:0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+        .example-body h4{margin:0 0 6px 0;font-family:'Poppins',sans-serif;color:#2e8b57}
+        .example-body p{margin:0;color:#234d2e}
+        @media (min-width: 1100px) { .examples-grid {grid-template-columns: repeat(4, 1fr);} }
+        @media (max-width: 740px) { .examples-grid {grid-template-columns: 1fr;} }
+        /* Highlighted quote box */
+        .highlight-quote {
+            max-width: 920px;
+            margin: 20px auto;
+            padding: 18px 20px;
+            background: linear-gradient(180deg, var(--light-section), #ffffff);
+            border-left: 6px solid var(--green);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(34,50,34,0.06);
+            text-align: center;
+            color: var(--text-dark);
+        }
+        .highlight-quote blockquote {
+            margin: 0;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        .highlight-quote .author {
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--green);
+        }
+        /* Alternating section background when applied directly to a section */
+        .content-section.section-alt,
+        .steps-section.section-alt,
+        .examples-section.section-alt,
+        .highlight-quote.section-alt {
+            background: linear-gradient(180deg,var(--dark-section),#ffffff);
+        }
+        .content-section.section-alt { box-shadow: 0 6px 18px rgba(34,50,34,0.03); }
+        .highlight-quote.section-alt { border-left-color: var(--green); }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 0 0 24px;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            display: inline-block;
+            padding: 4px 0;
+        }
+        nav a:first-child {
+            margin-left: 0;
+        }
+        nav a:hover {
+            color: #ffe066;
+            text-shadow: 0 2px 8px rgba(34,139,34,0.18);
+        }
+        /* Primary button used for CTAs and page navigation */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg,var(--green),#29b85a);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(46,139,87,0.12);
+            transition: transform .12s ease, box-shadow .12s ease;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(46,139,87,0.16); }
+        /* Infographic styling (responsive, centered) */
+        .infographic {
+            max-width: 980px;
+            margin: 18px auto 26px;
+            text-align: center;
+        }
+        .infographic img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(34,50,34,0.06);
+            border: 1px solid rgba(34,77,46,0.06);
+            background: #fff;
+        }
+        .infographic .caption {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: #234d2e;
+        }
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+        footer {
+            background-color: #2e8b57;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        /* page navigation (prev / next) */
+        .page-nav { max-width:980px; margin:18px auto; display:flex; justify-content:space-between; gap:12px; }
+        .page-nav .btn { width:48%; text-align:center }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Circular Economy & Green Entrepreneurship</h1>
+        <p>Towards a sustainable future</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+        <a href="Circular Economy.html">Circular Economy</a>
+        <a href="Innovations and Idea.html">Innovations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Title section -->
+    <section class="title-section" aria-labelledby="page-title">
+        <h2 id="page-title">🌱 Green Entrepreneurship – Business with a Purpose</h2>
+        <p class="subtext">Green entrepreneurs are changemakers who create sustainable businesses that protect nature while generating income and innovation.</p>
+    </section>
+
+    <main>
+        <section class="content-section" aria-labelledby="green-what">
+            <h3 id="green-what">🌿 What Is Green Entrepreneurship?</h3>
+            <p>Green entrepreneurship refers to starting and running a business that contributes positively to the environment. These businesses use renewable energy, sustainable materials, and eco-friendly practices to reduce harm to nature.</p>
+            <div class="example-box" role="note">
+                <strong>💬 Example:</strong>
+                <p>A company that makes paper from agricultural waste instead of cutting trees.</p>
+            </div>
+        </section>
+        
+        
+
+        <!-- Examples of Green Startups -->
+        <section class="examples-section" aria-labelledby="examples-title">
+            <h3 id="examples-title">🌍 Examples of Green Startups</h3>
+            <div class="examples-grid">
+                <article class="example-card">
+                    <img class="example-logo" src="https://www.bing.com/ck/a?!&&p=250a4d20f81c97033e8814631bbf888a29549deb67c90103a5d9bdb2b6286e98JmltdHM9MTc2MjU2MDAwMA&ptn=3&ver=2&hsh=4&fclid=2514761d-046c-69bc-1eca-609b050e68c6&u=a1L2ltYWdlcy9zZWFyY2g_cT10ZXNsYSt1c2ErbG9nb3Mrb3IraW1hZ2VzJmlkPTQ2QkVGMTRDNzZBOEVEMDUzRkY4NkY0MTU2OTQ5NTUwMjFDQTcwQkYmRk9STT1JQUNGSVI&ntb=1" alt="Tesla logo" onerror="this.outerHTML='<div class=\'example-icon\'>🚗</div>'">
+                    <div class="example-body">
+                        <h4>Tesla (USA)</h4>
+                        <p>Promotes electric vehicles and renewable energy solutions to reduce dependence on fossil fuels.</p>
+                    </div>
+                </article>
+                <article class="example-card">
+                    <img class="example-logo" src="https://www.bing.com/ck/a?!&&p=603011c7328bdd16f10897c084591894384e3e89a4941dedc55e5abcbc299303JmltdHM9MTc2MjU2MDAwMA&ptn=3&ver=2&hsh=4&fclid=2514761d-046c-69bc-1eca-609b050e68c6&u=a1L2ltYWdlcy9zZWFyY2g_cT1iYW55YW4rbmF0aW9uK2xvZ28maWQ9MDg1MkJGQTNDQkRCMUJENTAzMDhCNzFBQzI3OEFGQzE1OTE1ODQzRiZGT1JNPUlBQ0ZJUg&ntb=1" alt="Banyan Nation logo" onerror="this.outerHTML='<div class=\'example-icon\'>🔄</div>'">
+                    <div class="example-body">
+                        <h4>Banyan Nation (India)</h4>
+                        <p>Uses smart technology to recycle plastic waste and convert it into high-quality raw material for manufacturers.</p>
+                    </div>
+                </article>
+                <article class="example-card">
+                    <div class="example-icon">🌺</div>
+                    <div class="example-body">
+                        <h4>Phool (India)</h4>
+                        <p>Turns temple flowers and floral waste into eco-friendly incense sticks and natural fertilizers.</p>
+                    </div>
+                </article>
+                <article class="example-card">
+                    <div class="example-icon">👜</div>
+                    <div class="example-body">
+                        <h4>EcoRight (India)</h4>
+                        <p>Makes stylish bags and accessories from sustainable, eco-friendly materials and upcycled textiles.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Highlighted quote box -->
+        <section class="highlight-quote" aria-label="Sustainability quote">
+            <blockquote>“Sustainability is not just good for the planet — it’s good for business.”</blockquote>
+            <div class="author">— Anonymous</div>
+        </section>
+
+        <!-- Goals: three-column layout -->
+        <section class="content-section section-alt" aria-labelledby="goals-title">
+            <h3 id="goals-title">💡 Goals of Green Entrepreneurs</h3>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="icon">♻</div>
+                    <h4>Reduce Waste</h4>
+                    <p>By reusing materials and promoting recycling throughout the value chain.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="icon">🌞</div>
+                    <h4>Use Clean Energy</h4>
+                    <p>Adopt solar, wind, or other renewable energy sources in production and operations.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="icon">🌱</div>
+                    <h4>Create Eco-Friendly Products</h4>
+                    <p>Develop biodegradable packaging, organic goods, and low-impact product designs.</p>
+                </div>
+            </div>
+        </section>
+
+    <!-- Steps: How to Become a Green Entrepreneur -->
+        <section class="steps-section" aria-labelledby="steps-title">
+            <h3 id="steps-title">💻 How to Become a Green Entrepreneur</h3>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">🔍</div>
+                    <h4>1. Identify an environmental problem</h4>
+                    <p>Look for local or industry-specific challenges — pollution, waste, energy use, or resource loss.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">💡</div>
+                    <h4>2. Develop an innovative, eco-friendly solution</h4>
+                    <p>Create a solution that reduces harm, reuses waste, or substitutes with sustainable materials.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🧩</div>
+                    <h4>3. Build a small business model</h4>
+                    <p>Plan how the idea becomes a viable product or service — customers, pricing, and distribution.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🌱</div>
+                    <h4>4. Use renewable resources and minimize waste</h4>
+                    <p>Design for low waste, use renewable energy, and prioritize materials with low environmental impact.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🤝</div>
+                    <h4>5. Inspire others to adopt green habits</h4>
+                    <p>Share your story, educate customers, and collaborate to scale impact across communities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact on the Economy -->
+        <section class="content-section section-alt" aria-labelledby="impact-title">
+            <h3 id="impact-title">💰 Impact on the Economy</h3>
+            <p>Green entrepreneurship creates new jobs, encourages responsible consumption, and helps nations move toward a sustainable circular economy.</p>
+            <ul style="margin-top:12px; color:#234d2e;">
+                <li><strong>Job creation:</strong> New green businesses require skilled workers in clean tech, recycling, and sustainable services.</li>
+                <li><strong>Responsible consumption:</strong> Green products shift demand toward lower-impact goods and longer lifecycles.</li>
+                <li><strong>Circular economy:</strong> Reuse, repair, and recycling reduce resource extraction and strengthen local supply chains.</li>
+            </ul>
+            <!-- Infographic: green entrepreneurship visualization (added per user) -->
+            <div class="infographic" role="img" aria-label="Infographic: Green entrepreneurship visualization">
+                <img src="https://i.pinimg.com/originals/7a/db/f4/7adbf4ce7fde9542102634146b2faa56.jpg" alt="Infographic showing steps of green entrepreneurship: sustainable design, reuse, social enterprise and circular value creation">
+                <div class="caption">Infographic: Green entrepreneurship in action — sustainable design, reuse, and community-centered value creation.</div>
+            </div>
+        </section>
+
+        <div class="infographic" role="img" aria-label="Green entrepreneurship image">
+            <img src="https://th.bing.com/th/id/OIG4.fvI5mQvGSo27N1qpIwjP?r=0&o=5&cb=ucfimgc2&dpr=1.3&pid=ImgGn" alt="Green entrepreneurship illustration: solar panels and community-focused power flow" onerror="this.outerHTML='<div class=\'infographic\'><div class=\'caption\'>Green entrepreneurship image</div></div>'">
+            <div class="caption">Green entrepreneurship artwork: solar panels powering community-centered projects.</div>
+        </div>
+        <!-- page navigation -->
+        <div class="page-nav">
+            <a class="btn" href="about.html">← About</a>
+            <a class="btn" href="Circular Economy.html">Next: Circular Economy →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Green Future Initiative</p>
+    </footer>
+</body>
+</html>

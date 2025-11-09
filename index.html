@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy & Green Entrepreneurship</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f9f4;
+            color: #333;
+        }
+        header {
+            background:
+                linear-gradient(120deg, rgba(34,139,34,0.85) 0%, rgba(0,0,0,0.5) 100%),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') center/cover no-repeat;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 80px 20px 0 20px;
+            height: 400px;
+            box-sizing: border-box;
+            position: relative;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+
+        /* Logo in header (centered fallback) */
+        .site-logo {
+            width: 120px;
+            height: auto;
+            display: block;
+            margin: 0 0 14px 0;
+            filter: drop-shadow(0 6px 18px #ffe066) drop-shadow(0 2px 8px #3ecf8e) drop-shadow(0 0px 0px #fff);
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fffbe6 60%, #eaffea 100%);
+            padding: 10px;
+            box-shadow: 0 4px 24px 0 rgba(34,139,34,0.18), 0 0 0 4px #ffe06644;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+        .site-logo:hover {
+            transform: scale(1.12) rotate(-4deg);
+            box-shadow: 0 8px 32px 0 #3ecf8e99, 0 0 0 8px #ffe06666;
+            background: linear-gradient(135deg, #eaffea 60%, #fffbe6 100%);
+        }
+
+        /* Position the logo in the top-left of the header */
+        .top-left-logo {
+            position: absolute;
+            left: 32px;
+            top: 32px;
+            width: 110px;
+            height: auto;
+            z-index: 5; /* keep logo above the nav/header overlays */
+        }
+
+        header h1 {
+            font-size: 3.2em;
+            margin: 0;
+            line-height: 1.1;
+            letter-spacing: 1.5px;
+            text-shadow: 0 4px 16px rgba(0,0,0,0.25);
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin: 12px 0 0;
+            color: #eaffea;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+        nav {
+            background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%);
+            text-align: right;
+            padding: 12px 40px 12px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            border-top-right-radius: 40px;
+            z-index: 3; /* ensure nav sits below the logo */
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 0 0 24px;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            display: inline-block;
+            padding: 4px 0;
+        }
+        nav a:first-child {
+            margin-left: 0;
+        }
+        nav a:hover {
+            color: #ffe066;
+            text-shadow: 0 2px 8px rgba(34,139,34,0.18);
+        }
+        main {
+            padding: 36px 20px 20px 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.92);
+            color: #204e37;
+            border-radius: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+            margin: 32px auto 24px auto;
+            max-width: 900px;
+        }
+        h2 {
+            color: #256d47;
+            font-size: 2.1em;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(62,207,142,0.08);
+        }
+        p, .hero-caption {
+            font-size: 1.18em;
+            color: #2f4f3f;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+        .intro-text{
+            font-weight:600;
+            background: linear-gradient(90deg, rgba(62,207,142,0.06), rgba(255,255,255,0.02));
+            padding:12px 14px;
+            border-left:4px solid #3ecf8e;
+            border-radius:8px;
+            color:#1f4d2f;
+            margin-bottom:18px;
+        }
+        /* Benefits cards */
+        .benefits{
+            display:flex;
+            gap:18px;
+            justify-content:space-between;
+            margin:18px 0 22px 0;
+            flex-wrap:wrap;
+        }
+        .benefits > div{
+            background:linear-gradient(180deg, #f8fff8, #ffffff);
+            border:1px solid rgba(46,139,87,0.06);
+            padding:16px;
+            border-radius:10px;
+            box-shadow:0 8px 20px rgba(34,50,34,0.04);
+            flex:1 1 28%;
+            min-width:220px;
+        }
+        .benefits h3{margin:0 0 8px;font-size:1.05rem;color:#2b6b3a}
+        .benefits p{margin:0;color:#38643a}
+        .hero-figure {
+            margin: 24px auto 0 auto;
+            max-width: 900px;
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(34,139,34,0.13);
+            display: block;
+        }
+        .hero-caption {
+            font-size: 1.05em;
+            color: #256d47;
+            margin-top: 10px;
+        }
+        footer {
+            background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%);
+            color: #fff;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            margin-top: 24px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.10);
+        }
+
+        /* page navigation (prev / next) */
+        .page-nav { max-width:900px; margin:18px auto; display:flex; justify-content:space-between; gap:12px; }
+        .page-nav .btn { width:48%; text-align:center; }
+
+    </style>
+</head>
+<body>
+    <header>
+       <!-- Logo: a placeholder `images/logo.svg` has been added. If you prefer to use your attached image,
+           save it as images/logo.png or images/logo.jpg — the tag will try svg -> png -> jpg in that order. -->
+      <!-- Try the clean filename first (logo.jpg). If missing, fall back to logo.jpg.jpg, then green_image.jpg -->
+      <img src="images/logo.jpg" alt="RebootEarth logo" class="site-logo top-left-logo"
+          onerror="this.onerror=null; this.src='images/logo.jpg.jpg'; this.onerror=function(){ this.src='images/green_image.jpg'; }">
+        <h1>Circular Economy & Green Entrepreneurship</h1>
+        <p>Building a Sustainable Worled through innovation and circular design</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+        <a href="Circular Economy.html">Circular Economy</a>
+        <a href="Innovations and Idea.html">Innovations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+    <h2>Welcome to Our Website</h2>
+                <p class="intro-text">The circular economy encourages the reuse and recycling of resources to reduce waste. Green entrepreneurship focuses on developing businesses that protect the planet while generating profit. Together, they build a sustainable and eco-friendly world.</p>
+
+                <section class="benefits">
+                    <div>
+                        <h3>♻ Reduce Waste</h3>
+                        <p>Encouraging resource reuse and recycling to create a cleaner environment.</p>
+                    </div>
+                    <div>
+                        <h3>🌱 Support Green Startups</h3>
+                        <p>Empowering entrepreneurs to build eco-friendly businesses.</p>
+                    </div>
+                    <div>
+                        <h3>🌍 Save the Planet</h3>
+                        <p>Working together for a sustainable and balanced future.</p>
+                    </div>
+                </section>
+
+                <p>This website explores how circular economy and green entrepreneurship are shaping a sustainable world.</p>
+        <figure class="hero-figure">
+            <img src=https://www.applianceretailer.com.au/wp-content/uploads/2022/10/KPMG-Consumers-will-pay-more-for-sustainable-products-iStock-1367813319.jpg
+                 alt="Circular economy and green entrepreneurship"
+                 class="hero-image">
+            <figcaption class="hero-caption">Circular economy & green entrepreneurship — reduce, reuse, redesign.</figcaption>
+        </figure>
+    </main>
+
+    <!-- page navigation -->
+    <div class="page-nav">
+        <!-- index has no previous -->
+        <div></div>
+        <a class="btn" href="about.html">Next: About →</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Green Future Initiative</p>
+    </footer>
+</body>
+</html>

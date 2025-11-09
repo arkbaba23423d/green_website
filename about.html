@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy & Green Entrepreneurship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            margin: 0;
+            /* New eco-friendly gradient background */
+            background: linear-gradient(135deg, #004d00, #009900);
+            color: #ffffff; /* default page text in white for contrast on gradient areas */
+            line-height: 1.7; /* looser spacing for readability */
+        }
+        header {
+            /* use the user-provided Wallup image and keep a very light overlay so the photo stays crisp */
+            background: linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.02)), url("https://wallup.net/wp-content/uploads/2019/09/1015230-reflection-trees-nature-greenery-river.jpg") center/cover no-repeat;
+            background-size: cover;
+            color: #ffffff;
+            padding: 48px 20px;
+            text-align: center;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative; /* for overlay */
+            border-bottom: 5px solid #2e8b57; /* earthy green border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12); /* subtle depth */
+        }
+        /* subtle overlay to improve text contrast while keeping the image visible */
+        header::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.04), rgba(0,0,0,0.04));
+            pointer-events: none;
+        }
+        header * {
+            position: relative;
+            z-index: 1; /* ensure content appears above the overlay */
+        }
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Ensure all headings use the clean sans-serif */
+        h1,h2,h3,h4,h5,h6 {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+            margin-top: 0.6em;
+        }
+        .site-logo {
+            width: 120px;
+            height: auto;
+            display: block;
+            margin-bottom: 14px;
+        }
+        /* position a linked logo at the top-left of the header */
+        .logo-top-left {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2; /* above the overlay */
+            display: block;
+        }
+        header p {
+            margin: 0;
+            color: #c3ffc3;
+            font-size: 1rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        nav {
+            background: linear-gradient(90deg, #256d47 60%, #3ecf8e 100%);
+            text-align: right;
+            padding: 12px 40px 12px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative; /* place nav below header */
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 0 0 24px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            display: inline-block; /* Ensure links are block-level for padding */
+            padding: 8px 14px; /* Add padding for clickable area */
+        }
+        nav a:hover {
+            color: #ffcc00; /* yellow-gold hover */
+        }
+        main {
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(255,255,255,0.95); /* keep main card light for readability */
+            color: #204e37;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            margin: 20px;
+        }
+        h2 {
+            color: #2e8b57; /* earthy green */
+            padding: 8px 6px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+        }
+    h3.subhead {font-size:1.25rem;color:#256d47;margin:18px 0 6px;text-transform:none}
+    blockquote.lead {background: rgba(62,207,142,0.06);border-left:4px solid #3ecf8e;padding:12px 14px;color:#214d2e;border-radius:6px;margin:0 0 12px}
+    ul.focus-list {max-width:880px;margin:0 auto 18px 20px;color:#234d2e}
+    ul.focus-list li {margin:8px 0}
+    .example {max-width:880px;margin:10px auto 18px;padding:12px 14px;border-left:4px solid #98fb98;background:linear-gradient(180deg, rgba(152,251,152,0.06), rgba(255,255,255,0.02));color:#163f20;border-radius:6px}
+    /* Role of green entrepreneurs */
+    ul.role-list {max-width:880px;margin:12px auto 18px 20px;color:#234d2e}
+    ul.role-list li {margin:10px 0;}
+    .role-note {max-width:880px;margin:8px auto 20px;padding:12px 14px;background:linear-gradient(180deg, rgba(255,250,230,0.04), rgba(255,255,255,0.02));border-left:4px solid #ffd966;color:#2e4f2e;border-radius:6px}
+    /* Why it matters */
+    ul.why-list {max-width:880px;margin:12px auto 18px 20px;color:#234d2e}
+    ul.why-list li {margin:10px 0}
+    .why-note {max-width:880px;margin:8px auto 20px;padding:12px 14px;color:#163f20;border-radius:6px}
+    /* Quote box */
+    .quote-box{max-width:920px;margin:20px auto;padding:18px 20px;border-radius:12px;background:linear-gradient(180deg,#fff9e6, #f7fff7);box-shadow:0 10px 30px rgba(34,50,34,0.08);border-left:6px solid #ffd966;text-align:center}
+    .quote-box blockquote{margin:0;font-size:1.18rem;font-style:italic;color:#184225}
+    .quote-box .quote-author{margin-top:10px;font-weight:700;color:#256d47}
+        footer {
+            background-color: #256d47;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-top: 5px solid #2e8b57;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .intro {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            text-align: left;
+            line-height: 1.6;
+            color: #2b532b;
+            background: #f7fbf7;
+            padding: 16px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .intro-title {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2e8b57;
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(46,139,87,0.25); /* subtle separator */
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            border-top: 1px solid rgba(46,139,87,0.12);
+            padding: 10px 0;
+            margin: 18px 0;
+        }
+        .mission {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            text-align: left;
+            line-height: 1.6;
+            color: #213f21;
+            background: #f7fbf7;
+            padding: 16px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .mission-title {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #234823;
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-bottom: 1px solid #98fb98; /* Thin green line */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-top: 1px solid #98fb98; /* Thin green border above */
+            padding: 10px 0; /* Adjust padding for spacing */
+            margin: 20px 0; /* Adjust margin for spacing */
+        }
+        .vision {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            text-align: left;
+            line-height: 1.6;
+            color: #213f21;
+            background: #fcfcfc;
+            padding: 16px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .vision-title {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2e8b57;
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(46,139,87,0.25);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            border-top: 1px solid rgba(46,139,87,0.12);
+            padding: 10px 0;
+            margin: 18px 0;
+        }
+        h2 {
+            background-image: url('https://static.vecteezy.com/system/resources/previews/000/219/514/non_2x/vector-green-leaf.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white; /* Ensure text is readable on the background */
+            padding: 10px;
+            border-radius: 5px;
+        }
+        footer {
+            background-color: #256d47;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-top: 5px solid #2e8b57;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .intro, .mission, .vision, .activities, .core-values, .conclusion, .message {
+            background: none; /* Remove highlighted box */
+            box-shadow: none; /* Remove shadow */
+            padding: 0; /* Reset padding */
+            border-radius: 0; /* Remove rounded corners */
+        }
+        .intro-title, .objectives-title, .mission-title, .vision-title {
+            font-size: 1.5rem; /* Increase font size */
+            font-weight: bold; /* Make text bold */
+            color: #234823; /* Dark green color for visibility */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Add subtle shadow for contrast */
+            border-top: 1px solid #98fb98; /* Thin green border above */
+            border-bottom: 1px solid #98fb98; /* Thin green border below */
+            padding: 10px 0; /* Adjust padding for spacing */
+            margin: 20px 0; /* Adjust margin for spacing */
+        }
+.activities-title, .core-values-title, .conclusion-title, .message-title {
+    border-top: 1px solid #98fb98; /* Thin green border above */
+    border-bottom: 1px solid #98fb98; /* Thin green border below */
+    padding: 10px 0; /* Adjust padding for spacing */
+    margin: 20px 0; /* Adjust margin for spacing */
+}
+        .activities-title, .core-values-title, .conclusion-title, .message-title {
+            font-size: 1.5rem; /* Increase font size */
+            font-weight: bold; /* Make text bold */
+            color: #234823; /* Dark green color for visibility */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Add subtle shadow for contrast */
+        }
+
+        /* Circular economy loop illustration styles */
+        .loop-illustration {
+            max-width: 920px;
+            margin: 18px auto;
+            text-align: center;
+        }
+        .loop-illustration img.responsive-illustration {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border: 1px solid rgba(46,139,87,0.06);
+            display: block;
+        }
+        .loop-illustration .caption {
+            font-size: 0.95rem;
+            color: #2b532b;
+            margin-top: 8px;
+        }
+
+        /* CTA (call-to-action) */
+        .cta {
+            max-width: 840px;
+            margin: 26px auto 10px;
+            padding: 18px;
+            background: linear-gradient(180deg, #f7fff7, #ffffff);
+            border-left: 6px solid #2e8b57;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(34,50,34,0.06);
+            color: #184225;
+        }
+        .cta p {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            color: #184225;
+        }
+        .btn-learn {
+            display: inline-block;
+            background: #2e8b57;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(46,139,87,0.18);
+            transition: background 0.18s ease, transform 0.12s ease;
+        }
+        .btn-learn:hover {
+            background: #ffcc00;
+            color: #064400;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255,204,0,0.12);
+        }
+        /* page navigation (prev / next) */
+        .page-nav { max-width:900px; margin:18px auto; display:flex; justify-content:space-between; gap:12px; }
+        .page-nav .btn-learn, .page-nav .btn { width:48%; text-align:center; display:inline-block }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>About the Circular Economy &amp; Green Entrepreneurship</h1>
+        <p>Towards a sustainable future</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Green Entrepreneurship.html">Green Entrepreneurship</a>
+        <a href="Circular Economy.html">Circular Economy</a>
+        <a href="Innovations and Idea.html">Innovations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        
+
+        <h2 class="intro-title">INTRODUCTION</h2>
+        <section class="intro">
+            <p>The circular economy is a modern approach to sustainability — it replaces the traditional “take, make, waste” model with “reduce, reuse, recycle.” Instead of producing waste, resources are continuously reused to create a cleaner and greener planet.</p>
+            <p>Green entrepreneurship supports this idea by creating businesses that protect the environment while driving innovation and growth. It’s the bridge between economic success and environmental responsibility.</p>
+        </section>
+
+        <h3 class="subhead">♻ What Is a Circular Economy?</h3>
+        <blockquote class="lead">A circular economy aims to keep materials, products, and resources in use for as long as possible. It focuses on:</blockquote>
+        <ul class="focus-list">
+            <li>Reducing waste through smarter design</li>
+            <li>Reusing materials instead of discarding them</li>
+            <li>Recycling to give new life to old products</li>
+        </ul>
+        <p class="example">📊 Example: Companies now use plastic waste to create shoes, bags, and furniture — turning trash into valuable goods.</p>
+        <h3 class="subhead">💡 The Role of Green Entrepreneurs</h3>
+        <blockquote class="lead">Green entrepreneurs are visionaries who build businesses that care for the Earth. They develop:</blockquote>
+        <ul class="role-list">
+            <li>Renewable energy products 🌞</li>
+            <li>Eco-friendly packaging ♻</li>
+            <li>Waste management solutions 🌱</li>
+            <li>Sustainable fashion or agriculture 👕🌾</li>
+        </ul>
+        <p class="role-note">✨ These businesses not only make profits but also inspire others to act responsibly.</p>
+        <h3 class="subhead">🌱 Why It Matters</h3>
+        <blockquote class="lead">Circular economy and green entrepreneurship are vital because they:</blockquote>
+        <ul class="why-list">
+            <li>Reduce pollution and carbon footprint</li>
+            <li>Create job opportunities in clean industries</li>
+            <li>Encourage innovation using natural and renewable resources</li>
+            <li>Build a sustainable future for the next generation</li>
+        </ul>
+        <div class="quote-box">
+            <blockquote>“The greatest threat to our planet is the belief that someone else will save it.”</blockquote>
+            <div class="quote-author">— Robert Swan 🌍</div>
+        </div>
+        <h2 class="mission-title">OUR MISSION</h2>
+        <section class="mission">
+            <p>To promote sustainable thinking and empower entrepreneurs to build businesses that protect our environment while driving growth.</p>
+        </section>
+        <h2 class="vision-title">OUR VISION</h2>
+        <section class="vision" style="text-align: center;">
+            <p>We imagine a future where products are reused, recycled, repaired, and redesigned — creating an economy that protects nature instead of harming it. So where we will explain our topic.</p>
+        </section>
+        <h2 class="vision-title">Objectives</h2>
+        <section class="vision" style="text-align: center;">
+            <p>To spread awareness about the circular economy and its role in sustainability.</p>
+            <p>To encourage creative and environmentally friendly business ideas.</p>
+            <p>To promote reduce, reuse, repair, and recycle practices in daily life.</p>
+            <p>To motivate young people to become responsible and innovative green entrepreneurs.</p>
+            <p>To contribute to environmental protection and community well-being.</p>
+        </section>
+        
+        <h2 class="activities-title">Activities</h2>
+        <section class="activities" style="text-align: center;">
+            <p>Conducting awareness campaigns and presentations.</p>
+            <p>Creating posters, models, and digital materials on sustainability.</p>
+            <p>Organizing waste segregation and recycling drives.</p>
+            <p>Sharing examples of successful eco-friendly entrepreneurs.</p>
+            <p>Encouraging students to design simple sustainable products.</p>
+        </section>
+
+        <h2 class="core-values-title">Core Values</h2>
+        <section class="core-values" style="text-align: center;">
+            <p>Sustainability</p>
+            <p>Innovation</p>
+            <p>Responsibility</p>
+            <p>Teamwork</p>
+            <p>Community Awareness</p>
+        </section>
+
+        <h2 class="conclusion-title">Conclusion</h2>
+        <section class="conclusion" style="text-align: center;">
+            <p>We believe that every individual can contribute to a positive change by making responsible choices. Through our project, we aim to spread the message that development and environmental care can go hand in hand.</p>
+        </section>
+
+        <h2 class="message-title">Message</h2>
+        <section class="message" style="text-align: center;">
+            <p>“A greener tomorrow begins with the actions we take today.”</p>
+        </section>
+
+        <h2 class="subhead">Circular Economy Loop</h2>
+        <section class="loop-illustration">
+            <img src="https://media.istockphoto.com/id/1425197381/vector/circular-recycling-infographic-vector-illustration.jpg?s=612x612&w=0&k=20&c=87skDUO4ocu_yJ4BiBmoZHxElPxAHT62f_NGEvWUby0="
+                 alt="Circular economy loop infographic" class="responsive-illustration">
+            <p class="caption">Infographic: the circular economy loop — design, use, reuse, recycle and regenerate.</p>
+        </section>
+        
+        <!-- Call to action -->
+        <section class="cta" aria-labelledby="cta-heading">
+            <p id="cta-heading">🌿 “Join us in building a waste-free world. Explore how you can make a difference!”</p>
+            <a href="Green Entrepreneurship.html" class="btn-learn" role="button">Learn More →</a>
+        </section>
+    </main>
+
+    <!-- page navigation -->
+    <div class="page-nav">
+        <a class="btn-learn" href="index.html">← Home</a>
+        <a class="btn-learn" href="Green Entrepreneurship.html">Next: Green Entrepreneurship →</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Green Future Initiative</p>
+    </footer>
+</body>
+</html>
